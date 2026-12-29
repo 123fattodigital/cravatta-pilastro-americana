@@ -11,6 +11,7 @@ body{margin:0;font-family:Barlow,system-ui,sans-serif;background:#f4f6f7;color:#
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .head{position:absolute;left:32px;right:32px;top:24px;pointer-events:none}
 h1,h2{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:40px}h2{font-size:32px}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 24px}.steps h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1.1;margin:10px 0 6px}.steps p,section>p{margin:0}h2{margin-bottom:8px}button:disabled{color:#767f86;cursor:default}#title{font-size:22px;font-weight:600;color:#1b2024;margin-top:12px}#title:empty{display:none}
 .head p{margin:8px 0 0;max-width:400px;color:#3b444b}
 .bar{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;padding:16px 32px 20px;background:#f4f6f7}
 .g{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#4a545c}.b{display:flex;flex-wrap:wrap;gap:6px}
@@ -21,17 +22,29 @@ main{max-width:1400px;margin:0 auto;padding:48px 32px 64px;display:grid;gap:40px
 .r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}img{width:100%;height:auto;display:block}
 .t{overflow-x:auto}.t img{min-width:900px}figure{margin:0}figcaption{padding-top:8px}a{color:#2b3a8f}
 button:focus-visible,input:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid #3a4fd0;outline-offset:2px}
-@media(max-width:600px){h1{font-size:30px}.head,.bar,main{left:16px;right:16px;padding-left:16px;padding-right:16px}.head{padding:0}}
+@media(max-width:600px){h1{font-size:30px}.head,.bar,main{left:16px;right:16px;padding-left:16px;padding-right:16px}#app{height:auto;min-height:0}.stage{flex:none;display:flex;flex-direction:column-reverse}.stage canvas{position:static;height:50vh}.head{position:static;padding:16px 16px 0;min-height:142px}}
 </style>
 </head>
 <body>
 <div id="app">
 <div class="stage"><canvas id="c" tabindex="0" role="img" aria-label="Modello 3D di pilastro, cravatta e americana. Trascina o usa le frecce per ruotare, più e meno per lo zoom."></canvas>
-<div class="head"><h1>Pilastro, cravatta e americana</h1><p id="msg">Trascina per ruotare, rotella o due dita per lo zoom.</p></div></div>
+<div class="head"><h1>Pilastro, cravatta e americana</h1><div role="status"><p id="title"></p><p id="msg">Trascina per ruotare, rotella o due dita per lo zoom.</p></div></div></div>
 <div class="bar"><div class="g">Vista<div class="b" id="views"></div></div><div class="g">Colori<div class="b" id="pals"></div></div>
+<div class="g">Montaggio<div class="b" id="build"></div></div>
 <label class="g">Esplodi i pezzi<input id="ex" type="range" min="0" max="100" value="0"></label></div>
 </div>
 <main>
+<section><h2>Ordine di montaggio</h2><p>In arancione i pezzi da montare in ogni fase.</p>
+<ol class="steps">
+<li><img src="montaggio/1.jpg" alt="Fase 1: Pilastro"><h3>1. Pilastro</h3><p>Metti in piedi il pilastro e fissalo prima di lavorare in quota.</p></li>
+<li><img src="montaggio/2.jpg" alt="Fase 2: Cravatta"><h3>2. Cravatta</h3><p>Accosta le due metà ai lati aperti dell’H, mensole verso l’interno.</p></li>
+<li><img src="montaggio/3.jpg" alt="Fase 3: Viti M8"><h3>3. Viti M8</h3><p>Infila le quattro viti nelle alette, due per lato.</p></li>
+<li><img src="montaggio/4.jpg" alt="Fase 4: Bulloni M8"><h3>4. Bulloni M8</h3><p>Avvita i quattro dadi dall’altra parte e stringi fino a bloccare la cravatta.</p></li>
+<li><img src="montaggio/5.jpg" alt="Fase 5: Americana 1"><h3>5. Americana 1</h3><p>Calala nella prima gola dell’H fino ad appoggiarla sulla mensola.</p></li>
+<li><img src="montaggio/6.jpg" alt="Fase 6: Americana 2"><h3>6. Americana 2</h3><p>Ripeti dall’altro lato con la seconda americana.</p></li>
+<li><img src="montaggio/7.jpg" alt="Fase 7: Fasce superiori"><h3>7. Fasce superiori</h3><p>Infila una fascia dall’alto su ogni americana, alette sulla mensola.</p></li>
+<li><img src="montaggio/8.jpg" alt="Fase 8: Viti e bulloni M10"><h3>8. Viti e bulloni M10</h3><p>Infila le quattro viti nelle fasce e stringi i dadi sotto la mensola.</p></li>
+</ol></section>
 <figure class="t"><img src="tavola-quotata.svg" alt="Prospetto del sistema e pianta del nodo con le quote in centimetri"></figure>
 <div class="r">
 <figure><img src="render/nodo.jpg" alt="Nodo montato"><figcaption>Nodo montato</figcaption></figure>
@@ -51,6 +64,21 @@ const VIEWS={
  cravatta:{label:'Solo cravatta',t:[0,0,4.05],d:1.45,a:-0.9,e:0.62,only:1},
  alto:{label:"Dall'alto",t:[0,0,4.1],d:2.6,a:-1.5708,e:1.5}
 };
+const STEPS=[
+['Pilastro','Metti in piedi il pilastro e fissalo prima di lavorare in quota.',{t:[0,0,2.5],d:9.4,a:-0.85,e:0.12}],
+['Cravatta','Accosta le due metà ai lati aperti dell’H, con le mensole verso l’interno.',{t:[0,0,4.1],d:2.9,a:-0.9,e:0.4}],
+['Viti M8','Infila le quattro viti nelle alette, due per lato.',{t:[.25,0,4.06],d:.85,a:-0.72,e:0.32}],
+['Bulloni M8','Avvita i quattro dadi dall’altra parte e stringi fino a bloccare la cravatta.',{t:[.25,0,4.06],d:.85,a:0.72,e:0.32}],
+['Americana 1','Calala nella prima gola dell’H fino ad appoggiarla sulla mensola.',{t:[0,-.3,4.2],d:4.4,a:-0.8,e:0.32}],
+['Americana 2','Ripeti dall’altro lato con la seconda americana.',{t:[0,.1,4.2],d:5,a:-0.75,e:0.35}],
+['Fasce superiori','Infila una fascia dall’alto su ogni americana, con le alette sulla mensola.',{t:[0,0,4.3],d:3,a:-0.9,e:0.5}],
+['Viti e bulloni M10','Infila le viti nelle alette delle fasce e stringi i dadi sotto la mensola.',{t:[.13,-.2,4.14],d:1.05,a:-1.15,e:0.62}]
+];
+const HOT=[.86,.33,.08,.1,.5];
+const phase=n=>{const s=/_A/.test(n)?-1:1,v=/vite$/.test(n);
+if(/^Pil/.test(n))return[1,[0,0,0]];if(/^(Cravatta|Mensola|Fazz)/.test(n))return[2,[0,s*.4,0]];
+if(/^Bullone_M8/.test(n))return v?[3,[0,-.2,0]]:[4,[0,.2,0]];if(/^Americana/.test(n))return[s<0?5:6,[0,s*.5,.45]];
+if(/^Fascia/.test(n))return[7,[0,0,.6]];return[8,[0,0,v?.35:-.25]]};
 const FINAL={pilastro:[.62,.64,.66,.55,.45],cravatta:[.19,.2,.215,.7,.4],americana:[.78,.795,.81,.8,.25],bulloni:[.62,.62,.6,.9,.3],fascia:[.33,.34,.36,.8,.35]};
 const DRAW={pilastro:[.36,1,1,0,.6],cravatta:[.13,.13,1,0,.6],americana:[1,1,.04,0,.6],bulloni:[.6,0,.05,0,.6],fascia:[.27,.27,.27,0,.6]};
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -78,7 +106,7 @@ vec3 sp=(f0+(1.-f0)*fr*.6)*env(r,mr.y)*mix(.55,1.,s)*(mr.x>.1?.85:.5);
 vec3 c=dif+sp;c=mix(c,1.-exp(-c*1.25),.55);o=vec4(pow(c,vec3(.4545)),1.);}`;
 class Component extends Base {
 constructor(...a){super(...a);
-this.state={view:'nodo',pal:'final',explode:0,failed:false};
+this.state={view:'nodo',pal:'final',explode:0,failed:false,step:0,playing:false};this.step=0;
 this.cam={...VIEWS.nodo,t:[...VIEWS.nodo.t]};this.x=0;this.ptr=new Map();
 this.canvasRef=el=>{if(el&&el!==this.cv){this.cv=el;this.init()}};
 this.onDown=e=>{this.ptr.set(e.pointerId,[e.clientX,e.clientY]);try{this.cv.setPointerCapture(e.pointerId)}catch(_){}this.goal=null};
@@ -88,13 +116,17 @@ if(this.ptr.size>1){const p=[...this.ptr.values()],d=Math.hypot(p[0][0]-p[1][0],
 this.turn(-(n[0]-o[0])*.008,(n[1]-o[1])*.006)};
 this.onKey=e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
 if(k){e.preventDefault();this.turn(...k)}else if(e.key==='+'||e.key==='=')this.zoom(.88);else if(e.key==='-')this.zoom(1.14)};
-this.onExplode=e=>{const v=+e.target.value;this.x=v/100;this.setState({explode:v});this.ask()};
+this.onExplode=e=>{const v=+e.target.value;this.quit();this.x=v/100;this.setState({explode:v});this.ask()};
 }
-componentWillUnmount(){this.dead=true;if(this.ro)this.ro.disconnect();if(this.cv&&this.wheel)this.cv.removeEventListener('wheel',this.wheel)}
+componentWillUnmount(){this.dead=true;clearTimeout(this.timer);if(this.ro)this.ro.disconnect();if(this.cv&&this.wheel)this.cv.removeEventListener('wheel',this.wheel)}
 turn(a,e){this.goal=null;this.cam.a+=a;this.cam.e=Math.max(-.35,Math.min(1.5,this.cam.e+e));this.ask()}
-zoom(k){this.goal=null;this.cam.d=Math.max(.6,Math.min(14,this.cam.d*k));this.ask()}
+zoom(k){this.goal=null;this.cam.d=Math.max(.5,Math.min(14,this.cam.d*k));this.ask()}
 ask(){if(!this.raf)this.raf=requestAnimationFrame(()=>{this.raf=0;if(!this.dead)this.draw()})}
-go(id){this.setState({view:id});this.viewId=id;const v=VIEWS[id];
+quit(){clearTimeout(this.timer);if(this.step){this.step=0;this.setState({step:0,playing:false})}}
+go(id){this.quit();this.setState({view:id});this.viewId=id;this.fly(VIEWS[id])}
+build(n){clearTimeout(this.timer);this.step=n;this.x=0;this.viewId='nodo';this.t0=performance.now();this.setState({step:n,view:'',explode:0,playing:false});this.fly(STEPS[n-1][2])}
+play(n){this.build(n);if(n<STEPS.length){this.setState({playing:true});this.timer=setTimeout(()=>{if(!this.dead)this.play(n+1)},3800)}}
+fly(v){
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){this.cam={...v,t:[...v.t]};this.goal=null}
 else{const c=this.cam;c.a=v.a+Math.atan2(Math.sin(c.a-v.a),Math.cos(c.a-v.a));this.goal=v}
 this.ask()}
@@ -113,7 +145,7 @@ const up=(p,n,i)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);[p,n].fo
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(i),gl.STATIC_DRAW);return{a,c:i.length}};
 this.floor=up(new Float32Array([-60,-60,0,60,-60,0,60,60,0,-60,60,0]),new Float32Array([0,0,1,0,0,1,0,0,1,0,0,1]),[0,1,2,0,2,3]);
 const r=await fetch(MODEL);if(!r.ok)throw new Error('modello '+r.status);
-this.parts=(await r.json()).map(m=>({...up(Float32Array.from(m.p,x=>x/1e4),Float32Array.from(m.m,x=>x/100),m.i),k:m.k,n:m.n,e:m.e.map(x=>x/100)}));
+this.parts=(await r.json()).map(m=>({...up(Float32Array.from(m.p,x=>x/1e4),Float32Array.from(m.m,x=>x/100),m.i),k:m.k,n:m.n,s:phase(m.n),e:m.e.map(x=>x/100)}));
 }catch(err){console.error(err);this.setState({failed:true});return}
 this.wheel=e=>{e.preventDefault();this.zoom(Math.exp(e.deltaY*.0012))};cv.addEventListener('wheel',this.wheel,{passive:false});
 this.ro=new ResizeObserver(()=>this.ask());this.ro.observe(cv);this.draw()}
@@ -122,21 +154,25 @@ const gl=this.gl,cv=this.cv,c=this.cam;if(!gl||!this.parts||!cv.clientWidth)retu
 if(this.goal){const g=this.goal,k=.16;let m=0;for(const q of['a','e','d']){const z=g[q]-c[q];m+=Math.abs(z);c[q]+=z*k}for(let i=0;i<3;i++){const z=g.t[i]-c.t[i];m+=Math.abs(z);c.t[i]+=z*k}if(m<.002)this.goal=null;else this.ask()}
 const s=Math.min(2,window.devicePixelRatio||1),W=Math.round(cv.clientWidth*s),H=Math.round(cv.clientHeight*s);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
 const only=VIEWS[this.viewId].only,pal=this.pal==='draw'?DRAW:FINAL;
-const vis=this.parts.filter(p=>!only||/^(Cravatta|Mensola|Fazz|Bullone_M8)/.test(p.n));
+const st=this.step;let q=1;if(st&&!matchMedia('(prefers-reduced-motion: reduce)').matches){q=Math.max(0,Math.min(1,(performance.now()-this.t0-500)/1300));q=q*q*(3-2*q);if(q<1)this.ask()}
+const vis=this.parts.filter(p=>st?p.s[0]<=st:!only||/^(Cravatta|Mensola|Fazz|Bullone_M8)/.test(p.n));
 const asp=W/H,d=c.d*Math.max(1,1.35/asp)*(1+.45*this.x),ce=Math.cos(c.e),eye=[c.t[0]+d*ce*Math.cos(c.a),c.t[1]+d*ce*Math.sin(c.a),c.t[2]+d*Math.sin(c.e)];
 const vp=mul(persp(.6,asp,.05,80),look(eye,c.t,[0,0,1])),sun=norm([.5,-.55,.8]),R=Math.min(4.4,Math.max(.8,d*.45)),C=c.t;
 const lp=mul(ortho(R,.1,16),look([C[0]+sun[0]*8,C[1]+sun[1]*8,C[2]+sun[2]*8],C,[0,0,1]));
-const off=p=>p.e.map(v=>v*this.x*(only?.5:1));
+const off=p=>st?p.s[1].map(v=>p.s[0]===st?v*(1-q):0):p.e.map(v=>v*this.x*(only?.5:1));
 gl.enable(gl.DEPTH_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(this.dp);gl.uniformMatrix4fv(this.du.vp,false,lp);gl.uniformMatrix4fv(this.du.lp,false,lp);
 for(const p of vis){gl.uniform3fv(this.du.off,off(p));gl.bindVertexArray(p.a);gl.drawElements(gl.TRIANGLES,p.c,gl.UNSIGNED_INT,0)}
 gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clearColor(.859,.876,.889,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
 const u=this.u;gl.useProgram(this.pr);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.tx);gl.uniform1i(u.sm,0);gl.uniformMatrix4fv(u.vp,false,vp);gl.uniformMatrix4fv(u.lp,false,lp);gl.uniform3fv(u.eye,eye);gl.uniform3fv(u.sun,sun);
-gl.uniform1f(u.fl,0);for(const p of vis){const m=pal[p.k];gl.uniform3fv(u.off,off(p));gl.uniform3f(u.col,m[0],m[1],m[2]);gl.uniform2f(u.mr,m[3],m[4]);gl.bindVertexArray(p.a);gl.drawElements(gl.TRIANGLES,p.c,gl.UNSIGNED_INT,0)}
+gl.uniform1f(u.fl,0);for(const p of vis){const m=st&&p.s[0]===st?HOT:pal[p.k];gl.uniform3fv(u.off,off(p));gl.uniform3f(u.col,m[0],m[1],m[2]);gl.uniform2f(u.mr,m[3],m[4]);gl.bindVertexArray(p.a);gl.drawElements(gl.TRIANGLES,p.c,gl.UNSIGNED_INT,0)}
 if(!only&&eye[2]>0&&d>5){gl.uniform1f(u.fl,1);gl.uniform3f(u.off,0,0,0);gl.bindVertexArray(this.floor.a);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_INT,0)}
 }
 renderVals(){
 const S=this.state,b=(on)=>({on,bg:on?'#2f3a42':'#ffffff',fg:on?'#ffffff':'#1b2024'});
-return{canvasRef:this.canvasRef,onDown:this.onDown,onMove:this.onMove,onUp:this.onUp,onKey:this.onKey,onExplode:this.onExplode,explode:S.explode,failed:S.failed,
+return{canvasRef:this.canvasRef,onDown:this.onDown,onMove:this.onMove,onUp:this.onUp,onKey:this.onKey,onExplode:this.onExplode,explode:S.explode,failed:S.failed,idle:!S.step,building:!!S.step,
+stepTitle:S.step?S.step+' di 8: '+STEPS[S.step-1][0]:'',stepText:S.step?STEPS[S.step-1][1]:'',
+buildButtons:(S.step?[['Indietro',()=>this.build(S.step-1),S.step<2],['Avanti',()=>this.build(S.step+1),S.step>7],
+S.playing?['Pausa',()=>{clearTimeout(this.timer);this.setState({playing:false})}]:['Riproduci',()=>this.play(S.step>7?1:S.step+1)],['Chiudi',()=>this.go('nodo')]]:[['Passo per passo',()=>this.build(1)]]).map(([label,pick,off])=>({label,pick,off:!!off,fg:off?'#767f86':'#1b2024'})),
 views:Object.entries(VIEWS).map(([id,v])=>({label:v.label,pick:()=>this.go(id),...b(S.view===id)})),
 palettes:[['final','Finali'],['draw','Come nel disegno']].map(([id,label])=>({label,pick:()=>{this.pal=id;this.setState({pal:id});this.ask()},...b(S.pal===id)}))};
 }
@@ -144,6 +180,8 @@ palettes:[['final','Finali'],['draw','Come nel disegno']].map(([id,label])=>({la
 
 const app=new Component(),$=i=>document.getElementById(i),cv=$('c');
 function ui(){const v=app.renderVals();for(const[id,l]of[['views',v.views],['pals',v.palettes]]){const box=$(id);l.forEach((o,i)=>{let b=box.children[i];if(!b){b=document.createElement('button');b.type='button';b.textContent=o.label;box.append(b)}b.onclick=o.pick;b.setAttribute('aria-pressed',o.on)})}
+const bb=$('build');while(bb.children.length>v.buildButtons.length)bb.lastChild.remove();v.buildButtons.forEach((o,i)=>{let b=bb.children[i];if(!b){b=document.createElement('button');b.type='button';bb.append(b)}b.textContent=o.label;b.disabled=o.off;b.onclick=o.pick});
+$('title').textContent=v.stepTitle;$('msg').textContent=v.building?v.stepText:'Trascina per ruotare, rotella o due dita per lo zoom.';$('ex').value=v.explode;
 if(v.failed)$('msg').textContent='Il 3D non è disponibile in questo browser: qui sotto trovi tavola e render.'}
 cv.onpointerdown=app.onDown;cv.onpointermove=app.onMove;cv.onpointerup=cv.onpointercancel=app.onUp;cv.onkeydown=app.onKey;$('ex').oninput=app.onExplode;
 ui();app.canvasRef(cv);
