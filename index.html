@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilastro, cravatta e americana</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600&display=swap">
+<style>
+body{margin:0;font-family:Barlow,system-ui,sans-serif;background:#f4f6f7;color:#1b2024;font-size:17px;line-height:1.45}
+#app{height:100vh;height:100dvh;min-height:560px;display:flex;flex-direction:column;background:#dfe3e6}
+.stage{position:relative;flex:1;min-height:300px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.head{position:absolute;left:32px;right:32px;top:24px;pointer-events:none}
+h1,h2{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:40px}h2{font-size:32px}
+.head p{margin:8px 0 0;max-width:400px;color:#3b444b}
+.bar{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;padding:16px 32px 20px;background:#f4f6f7}
+.g{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#4a545c}.b{display:flex;flex-wrap:wrap;gap:6px}
+button{min-height:44px;padding:0 16px;border:1px solid #aeb7bd;border-radius:4px;font:500 16px Barlow,sans-serif;background:#fff;color:#1b2024;cursor:pointer}
+button[aria-pressed=true]{background:#2f3a42;color:#fff}
+label.g{flex:1 1 200px;max-width:320px}input{width:100%;height:44px;margin:0;accent-color:#2f3a42}
+main{max-width:1400px;margin:0 auto;padding:48px 32px 64px;display:grid;gap:40px}
+.r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}img{width:100%;height:auto;display:block}
+.t{overflow-x:auto}.t img{min-width:900px}figure{margin:0}figcaption{padding-top:8px}a{color:#2b3a8f}
+button:focus-visible,input:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid #3a4fd0;outline-offset:2px}
+@media(max-width:600px){h1{font-size:30px}.head,.bar,main{left:16px;right:16px;padding-left:16px;padding-right:16px}.head{padding:0}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="stage"><canvas id="c" tabindex="0" role="img" aria-label="Modello 3D di pilastro, cravatta e americana. Trascina o usa le frecce per ruotare, più e meno per lo zoom."></canvas>
+<div class="head"><h1>Pilastro, cravatta e americana</h1><p id="msg">Trascina per ruotare, rotella o due dita per lo zoom.</p></div></div>
+<div class="bar"><div class="g">Vista<div class="b" id="views"></div></div><div class="g">Colori<div class="b" id="pals"></div></div>
+<label class="g">Esplodi i pezzi<input id="ex" type="range" min="0" max="100" value="0"></label></div>
+</div>
+<main>
+<figure class="t"><img src="tavola-quotata.svg" alt="Prospetto del sistema e pianta del nodo con le quote in centimetri"></figure>
+<div class="r">
+<figure><img src="render/nodo.jpg" alt="Nodo montato"><figcaption>Nodo montato</figcaption></figure>
+<figure><img src="render/esploso.jpg" alt="Esploso dei componenti"><figcaption>Esploso</figcaption></figure>
+<figure><img src="render/cravatta.jpg" alt="Cravatta da sola"><figcaption>Cravatta</figcaption></figure>
+<figure><img src="render/insieme.jpg" alt="Sistema completo"><figcaption>Insieme</figcaption></figure>
+</div>
+<p>Modelli 3D: <a href="sistema-pilastro-cravatta-americana.dae" download>DAE per SketchUp</a>, <a href="sistema-pilastro-cravatta-americana.glb" download>GLB</a>. Portata, bulloni e saldature non sono stati calcolati: vanno verificati da un tecnico.</p>
+</main>
+<script>
+class Base{constructor(){this.props={}}setState(s){Object.assign(this.state,s);if(window.ui)ui()}}
+
+const MODEL='modello.json';
+const VIEWS={
+ insieme:{label:'Insieme',t:[0,0,2.5],d:9.4,a:-0.85,e:0.12},
+ nodo:{label:'Nodo',t:[0,0,4.18],d:2.7,a:-0.9,e:0.35},
+ cravatta:{label:'Solo cravatta',t:[0,0,4.05],d:1.45,a:-0.9,e:0.62,only:1},
+ alto:{label:"Dall'alto",t:[0,0,4.1],d:2.6,a:-1.5708,e:1.5}
+};
+const FINAL={pilastro:[.62,.64,.66,.55,.45],cravatta:[.19,.2,.215,.7,.4],americana:[.78,.795,.81,.8,.25],bulloni:[.62,.62,.6,.9,.3],fascia:[.33,.34,.36,.8,.35]};
+const DRAW={pilastro:[.36,1,1,0,.6],cravatta:[.13,.13,1,0,.6],americana:[1,1,.04,0,.6],bulloni:[.6,0,.05,0,.6],fascia:[.27,.27,.27,0,.6]};
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]};
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o};
+const look=(e,t,u)=>{const z=norm(sub(e,t)),x=norm(cross(u,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]};
+const persp=(f,a,n,r)=>{const t=1/Math.tan(f/2);return[t/a,0,0,0,0,t,0,0,0,0,(r+n)/(n-r),-1,0,0,2*r*n/(n-r),0]};
+const ortho=(s,n,f)=>[1/s,0,0,0,0,1/s,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1];
+const VS=`#version 300 es
+layout(location=0) in vec3 p;layout(location=1) in vec3 n;uniform mat4 vp,lp;uniform vec3 off;out vec3 w,N;out vec4 l;
+void main(){w=p+off;N=n;l=lp*vec4(w,1.);gl_Position=vp*vec4(w,1.);}`;
+const FS=`#version 300 es
+precision highp float;precision highp sampler2DShadow;in vec3 w,N;in vec4 l;out vec4 o;uniform vec3 eye,sun,col;uniform vec2 mr;uniform float fl;uniform sampler2DShadow sm;
+float shade(vec3 n){vec3 q=l.xyz/l.w*.5+.5;if(any(lessThan(q,vec3(.002)))||any(greaterThan(q,vec3(.998))))return 1.;float s=0.,b=.0006+.0012*(1.-max(dot(n,sun),0.));
+for(int x=-2;x<=2;x++)for(int y=-2;y<=2;y++)s+=texture(sm,vec3(q.xy+vec2(x,y)*.0007,q.z-b));return s/25.;}
+float box(vec3 r,vec3 d,float a,float k){return smoothstep(a-k,a+k,dot(r,normalize(d)));}
+vec3 env(vec3 r,float k){float h=smoothstep(-.6-k,.8+k,r.z);vec3 c=mix(vec3(.2,.21,.225),vec3(.86,.89,.92),h);
+c+=vec3(1.05)*box(r,vec3(.7,-.5,.55),.82,.05+k*.35);c+=vec3(.65,.68,.72)*box(r,vec3(-.8,-.45,.25),.86,.05+k*.35);c+=vec3(.6)*box(r,vec3(.1,.9,.4),.86,.05+k*.35);return c;}
+void main(){vec3 bg=vec3(.738,.768,.791);vec3 v=normalize(eye-w),n=normalize(N);
+if(fl>.5){float s=shade(vec3(0,0,1)),f=smoothstep(1.2,4.2,length(w.xy));float c=1.-.42*(1.-s)*(1.-f);float ao=1.-.35*exp(-6.*max(0.,max(abs(w.x),abs(w.y))-.25));o=vec4(sqrt(bg*c*mix(ao,1.,f)),1.);return;}
+if(dot(n,v)<0.)n=-n;float s=shade(n),d=max(dot(n,sun),0.)*s;vec3 r=reflect(-v,n);
+vec3 dif=col*(1.-mr.x*.75)*(.34+.3*n.z*.5+.95*d);vec3 f0=mix(vec3(.04),col,mr.x);float fr=pow(1.-max(dot(n,v),0.),5.)*(1.-mr.y);
+vec3 sp=(f0+(1.-f0)*fr*.6)*env(r,mr.y)*mix(.55,1.,s)*(mr.x>.1?.85:.5);
+vec3 c=dif+sp;c=mix(c,1.-exp(-c*1.25),.55);o=vec4(pow(c,vec3(.4545)),1.);}`;
+class Component extends Base {
+constructor(...a){super(...a);
+this.state={view:'nodo',pal:'final',explode:0,failed:false};
+this.cam={...VIEWS.nodo,t:[...VIEWS.nodo.t]};this.x=0;this.ptr=new Map();
+this.canvasRef=el=>{if(el&&el!==this.cv){this.cv=el;this.init()}};
+this.onDown=e=>{this.ptr.set(e.pointerId,[e.clientX,e.clientY]);try{this.cv.setPointerCapture(e.pointerId)}catch(_){}this.goal=null};
+this.onUp=e=>{this.ptr.delete(e.pointerId);this.pinch=0};
+this.onMove=e=>{const o=this.ptr.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];this.ptr.set(e.pointerId,n);
+if(this.ptr.size>1){const p=[...this.ptr.values()],d=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);if(this.pinch)this.zoom(this.pinch/d);this.pinch=d;return}
+this.turn(-(n[0]-o[0])*.008,(n[1]-o[1])*.006)};
+this.onKey=e=>{const k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];
+if(k){e.preventDefault();this.turn(...k)}else if(e.key==='+'||e.key==='=')this.zoom(.88);else if(e.key==='-')this.zoom(1.14)};
+this.onExplode=e=>{const v=+e.target.value;this.x=v/100;this.setState({explode:v});this.ask()};
+}
+componentWillUnmount(){this.dead=true;if(this.ro)this.ro.disconnect();if(this.cv&&this.wheel)this.cv.removeEventListener('wheel',this.wheel)}
+turn(a,e){this.goal=null;this.cam.a+=a;this.cam.e=Math.max(-.35,Math.min(1.5,this.cam.e+e));this.ask()}
+zoom(k){this.goal=null;this.cam.d=Math.max(.6,Math.min(14,this.cam.d*k));this.ask()}
+ask(){if(!this.raf)this.raf=requestAnimationFrame(()=>{this.raf=0;if(!this.dead)this.draw()})}
+go(id){this.setState({view:id});this.viewId=id;const v=VIEWS[id];
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){this.cam={...v,t:[...v.t]};this.goal=null}
+else{const c=this.cam;c.a=v.a+Math.atan2(Math.sin(c.a-v.a),Math.cos(c.a-v.a));this.goal=v}
+this.ask()}
+async init(){
+this.viewId='nodo';const cv=this.cv,gl=this.gl=cv.getContext('webgl2',{antialias:true,preserveDrawingBuffer:true});
+if(!gl){this.setState({failed:true});return}
+try{
+const mk=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h));return h};
+const pr=this.pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr));
+const dp=this.dp=gl.createProgram();gl.attachShader(dp,mk(gl.VERTEX_SHADER,VS));gl.attachShader(dp,mk(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;void main(){}'));gl.linkProgram(dp);
+const U=p=>Object.fromEntries(['vp','lp','off','eye','sun','col','mr','fl','sm'].map(k=>[k,gl.getUniformLocation(p,k)]));this.u=U(pr);this.du=U(dp);
+this.tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.tx);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,2048,2048);
+for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+this.fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,this.tx,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+const up=(p,n,i)=>{const a=gl.createVertexArray();gl.bindVertexArray(a);[p,n].forEach((d,k)=>{gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,0,0)});
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(i),gl.STATIC_DRAW);return{a,c:i.length}};
+this.floor=up(new Float32Array([-60,-60,0,60,-60,0,60,60,0,-60,60,0]),new Float32Array([0,0,1,0,0,1,0,0,1,0,0,1]),[0,1,2,0,2,3]);
+const r=await fetch(MODEL);if(!r.ok)throw new Error('modello '+r.status);
+this.parts=(await r.json()).map(m=>({...up(Float32Array.from(m.p,x=>x/1e4),Float32Array.from(m.m,x=>x/100),m.i),k:m.k,n:m.n,e:m.e.map(x=>x/100)}));
+}catch(err){console.error(err);this.setState({failed:true});return}
+this.wheel=e=>{e.preventDefault();this.zoom(Math.exp(e.deltaY*.0012))};cv.addEventListener('wheel',this.wheel,{passive:false});
+this.ro=new ResizeObserver(()=>this.ask());this.ro.observe(cv);this.draw()}
+draw(){
+const gl=this.gl,cv=this.cv,c=this.cam;if(!gl||!this.parts||!cv.clientWidth)return;
+if(this.goal){const g=this.goal,k=.16;let m=0;for(const q of['a','e','d']){const z=g[q]-c[q];m+=Math.abs(z);c[q]+=z*k}for(let i=0;i<3;i++){const z=g.t[i]-c.t[i];m+=Math.abs(z);c.t[i]+=z*k}if(m<.002)this.goal=null;else this.ask()}
+const s=Math.min(2,window.devicePixelRatio||1),W=Math.round(cv.clientWidth*s),H=Math.round(cv.clientHeight*s);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+const only=VIEWS[this.viewId].only,pal=this.pal==='draw'?DRAW:FINAL;
+const vis=this.parts.filter(p=>!only||/^(Cravatta|Mensola|Fazz|Bullone_M8)/.test(p.n));
+const asp=W/H,d=c.d*Math.max(1,1.35/asp)*(1+.45*this.x),ce=Math.cos(c.e),eye=[c.t[0]+d*ce*Math.cos(c.a),c.t[1]+d*ce*Math.sin(c.a),c.t[2]+d*Math.sin(c.e)];
+const vp=mul(persp(.6,asp,.05,80),look(eye,c.t,[0,0,1])),sun=norm([.5,-.55,.8]),R=Math.min(4.4,Math.max(.8,d*.45)),C=c.t;
+const lp=mul(ortho(R,.1,16),look([C[0]+sun[0]*8,C[1]+sun[1]*8,C[2]+sun[2]*8],C,[0,0,1]));
+const off=p=>p.e.map(v=>v*this.x*(only?.5:1));
+gl.enable(gl.DEPTH_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(this.dp);gl.uniformMatrix4fv(this.du.vp,false,lp);gl.uniformMatrix4fv(this.du.lp,false,lp);
+for(const p of vis){gl.uniform3fv(this.du.off,off(p));gl.bindVertexArray(p.a);gl.drawElements(gl.TRIANGLES,p.c,gl.UNSIGNED_INT,0)}
+gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clearColor(.859,.876,.889,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+const u=this.u;gl.useProgram(this.pr);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.tx);gl.uniform1i(u.sm,0);gl.uniformMatrix4fv(u.vp,false,vp);gl.uniformMatrix4fv(u.lp,false,lp);gl.uniform3fv(u.eye,eye);gl.uniform3fv(u.sun,sun);
+gl.uniform1f(u.fl,0);for(const p of vis){const m=pal[p.k];gl.uniform3fv(u.off,off(p));gl.uniform3f(u.col,m[0],m[1],m[2]);gl.uniform2f(u.mr,m[3],m[4]);gl.bindVertexArray(p.a);gl.drawElements(gl.TRIANGLES,p.c,gl.UNSIGNED_INT,0)}
+if(!only&&eye[2]>0&&d>5){gl.uniform1f(u.fl,1);gl.uniform3f(u.off,0,0,0);gl.bindVertexArray(this.floor.a);gl.drawElements(gl.TRIANGLES,6,gl.UNSIGNED_INT,0)}
+}
+renderVals(){
+const S=this.state,b=(on)=>({on,bg:on?'#2f3a42':'#ffffff',fg:on?'#ffffff':'#1b2024'});
+return{canvasRef:this.canvasRef,onDown:this.onDown,onMove:this.onMove,onUp:this.onUp,onKey:this.onKey,onExplode:this.onExplode,explode:S.explode,failed:S.failed,
+views:Object.entries(VIEWS).map(([id,v])=>({label:v.label,pick:()=>this.go(id),...b(S.view===id)})),
+palettes:[['final','Finali'],['draw','Come nel disegno']].map(([id,label])=>({label,pick:()=>{this.pal=id;this.setState({pal:id});this.ask()},...b(S.pal===id)}))};
+}
+}
+
+const app=new Component(),$=i=>document.getElementById(i),cv=$('c');
+function ui(){const v=app.renderVals();for(const[id,l]of[['views',v.views],['pals',v.palettes]]){const box=$(id);l.forEach((o,i)=>{let b=box.children[i];if(!b){b=document.createElement('button');b.type='button';b.textContent=o.label;box.append(b)}b.onclick=o.pick;b.setAttribute('aria-pressed',o.on)})}
+if(v.failed)$('msg').textContent='Il 3D non è disponibile in questo browser: qui sotto trovi tavola e render.'}
+cv.onpointerdown=app.onDown;cv.onpointermove=app.onMove;cv.onpointerup=cv.onpointercancel=app.onUp;cv.onkeydown=app.onKey;$('ex').oninput=app.onExplode;
+ui();app.canvasRef(cv);
+</script>
+</body>
+</html>
