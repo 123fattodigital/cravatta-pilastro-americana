@@ -11,7 +11,7 @@ body{margin:0;font-family:Barlow,system-ui,sans-serif;background:#f4f6f7;color:#
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .head{position:absolute;left:32px;right:32px;top:24px;pointer-events:none}
 h1,h2{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:40px}h2{font-size:32px}
-.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 24px}.steps h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1.1;margin:10px 0 6px}.steps p,section>p{margin:0}h2{margin-bottom:8px}button:disabled{color:#767f86;cursor:default}#title{font-size:22px;font-weight:600;color:#1b2024;margin-top:12px}#title:empty{display:none}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}.head .by{margin:0 0 0 auto;font-size:18px;font-weight:500;color:#1b2024}.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 24px}.steps h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1.1;margin:10px 0 6px}.steps p,section>p{margin:0}h2{margin-bottom:8px}button:disabled{color:#767f86;cursor:default}#title{font-size:22px;font-weight:600;color:#1b2024;margin-top:12px}#title:empty{display:none}
 .head p{margin:8px 0 0;max-width:400px;color:#3b444b}
 .bar{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;padding:16px 32px 20px;background:#f4f6f7}
 .g{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#4a545c}.b{display:flex;flex-wrap:wrap;gap:6px}
@@ -22,13 +22,13 @@ main{max-width:1400px;margin:0 auto;padding:48px 32px 64px;display:grid;gap:40px
 .r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}img{width:100%;height:auto;display:block}
 .t{overflow-x:auto}.t img{min-width:900px}figure{margin:0}figcaption{padding-top:8px}a{color:#2b3a8f}
 button:focus-visible,input:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid #3a4fd0;outline-offset:2px}
-@media(max-width:600px){h1{font-size:30px}.head,.bar,main{left:16px;right:16px;padding-left:16px;padding-right:16px}#app{height:auto;min-height:0}.stage{flex:none;display:flex;flex-direction:column-reverse}.stage canvas{position:static;height:50vh}.head{position:static;padding:16px 16px 0;min-height:142px}}
+@media(max-width:600px){h1{font-size:30px}.head,.bar,main{left:16px;right:16px;padding-left:16px;padding-right:16px}#app{height:auto;min-height:0}.stage{flex:none;display:flex;flex-direction:column-reverse}.stage canvas{position:static;height:50vh}.head{position:static;padding:16px 16px 0;min-height:174px}}
 </style>
 </head>
 <body>
 <div id="app">
 <div class="stage"><canvas id="c" tabindex="0" role="img" aria-label="Modello 3D di pilastro, cravatta e americana. Trascina o usa le frecce per ruotare, più e meno per lo zoom."></canvas>
-<div class="head"><h1>Pilastro, cravatta e americana</h1><div role="status"><p id="title"></p><p id="msg">Trascina per ruotare, rotella o due dita per lo zoom.</p></div></div></div>
+<div class="head"><div class="top"><h1>Pilastro, cravatta e americana</h1><p class="by">Progetto di Angelo Masina</p></div><div role="status"><p id="title"></p><p id="msg">Trascina per ruotare, rotella o due dita per lo zoom.</p></div></div></div>
 <div class="bar"><div class="g">Vista<div class="b" id="views"></div></div><div class="g">Colori<div class="b" id="pals"></div></div>
 <div class="g">Montaggio<div class="b" id="build"></div></div>
 <label class="g">Esplodi i pezzi<input id="ex" type="range" min="0" max="100" value="0"></label></div>
