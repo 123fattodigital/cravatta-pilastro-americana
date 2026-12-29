@@ -11,7 +11,7 @@ body{margin:0;font-family:Barlow,system-ui,sans-serif;background:#f4f6f7;color:#
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .head{position:absolute;left:32px;right:32px;top:24px;pointer-events:none}
 h1,h2{font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:40px}h2{font-size:32px}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}.head .by{margin:0 0 0 auto;font-size:18px;font-weight:500;color:#1b2024}.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 24px}.steps h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1.1;margin:10px 0 6px}.steps p,section>p{margin:0}h2{margin-bottom:8px}button:disabled{color:#767f86;cursor:default}#title{font-size:22px;font-weight:600;color:#1b2024;margin-top:12px}#title:empty{display:none}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 24px}.head .by{margin:0 0 0 auto;font-size:18px;font-weight:500;color:#1b2024}.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 24px}.steps strong{font-weight:600}.steps h3{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:26px;line-height:1.1;margin:10px 0 6px}.steps p,section>p{margin:0}h2{margin-bottom:8px}button:disabled{color:#767f86;cursor:default}#title{font-size:22px;font-weight:600;color:#1b2024;margin-top:12px}#title:empty{display:none}
 .head p{margin:8px 0 0;max-width:400px;color:#3b444b}
 .bar{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;padding:16px 32px 20px;background:#f4f6f7}
 .g{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:#4a545c}.b{display:flex;flex-wrap:wrap;gap:6px}
@@ -22,7 +22,7 @@ main{max-width:1400px;margin:0 auto;padding:48px 32px 64px;display:grid;gap:40px
 .r{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}img{width:100%;height:auto;display:block}
 .t{overflow-x:auto}.t img{min-width:900px}figure{margin:0}figcaption{padding-top:8px}a{color:#2b3a8f}
 button:focus-visible,input:focus-visible,canvas:focus-visible,a:focus-visible{outline:3px solid #3a4fd0;outline-offset:2px}
-@media(max-width:600px){h1{font-size:30px}.head,.bar,main{left:16px;right:16px;padding-left:16px;padding-right:16px}#app{height:auto;min-height:0}.stage{flex:none;display:flex;flex-direction:column-reverse}.stage canvas{position:static;height:50vh}.head{position:static;padding:16px 16px 0;min-height:174px}}
+@media(max-width:600px){h1{font-size:30px}.head,.bar,main{left:16px;right:16px;padding-left:16px;padding-right:16px}#app{height:auto;min-height:0}.stage{flex:none;display:flex;flex-direction:column-reverse}.stage canvas{position:static;height:50vh}.head{position:static;padding:16px 16px 0;min-height:222px}}
 </style>
 </head>
 <body>
@@ -40,8 +40,8 @@ button:focus-visible,input:focus-visible,canvas:focus-visible,a:focus-visible{ou
 <li><img src="montaggio/2.jpg" alt="Fase 2: Cravatta"><h3>2. Cravatta</h3><p>Accosta le due metà ai lati aperti dell’H, mensole verso l’interno.</p></li>
 <li><img src="montaggio/3.jpg" alt="Fase 3: Viti M8"><h3>3. Viti M8</h3><p>Infila le quattro viti nelle alette, due per lato.</p></li>
 <li><img src="montaggio/4.jpg" alt="Fase 4: Bulloni M8"><h3>4. Bulloni M8</h3><p>Avvita i quattro dadi dall’altra parte e stringi fino a bloccare la cravatta.</p></li>
-<li><img src="montaggio/5.jpg" alt="Fase 5: Americana 1"><h3>5. Americana 1</h3><p>Calala nella prima gola dell’H fino ad appoggiarla sulla mensola.</p></li>
-<li><img src="montaggio/6.jpg" alt="Fase 6: Americana 2"><h3>6. Americana 2</h3><p>Ripeti dall’altro lato con la seconda americana.</p></li>
+<li><img src="montaggio/5.jpg" alt="Fase 5: Americana 1"><h3>5. Americana 1</h3><p>Calala nella prima gola dell’H fino ad appoggiarla sulla mensola. <strong>Tienila sostenuta fino alla fine della fase 8: prima è solo appoggiata.</strong></p></li>
+<li><img src="montaggio/6.jpg" alt="Fase 6: Americana 2"><h3>6. Americana 2</h3><p>Ripeti dall’altro lato con la seconda americana. <strong>Tieni sostenuta anche questa fino alla fine della fase 8.</strong></p></li>
 <li><img src="montaggio/7.jpg" alt="Fase 7: Fasce superiori"><h3>7. Fasce superiori</h3><p>Infila una fascia dall’alto su ogni americana, alette sulla mensola.</p></li>
 <li><img src="montaggio/8.jpg" alt="Fase 8: Viti e bulloni M10"><h3>8. Viti e bulloni M10</h3><p>Infila le quattro viti nelle fasce e stringi i dadi sotto la mensola.</p></li>
 </ol></section>
@@ -69,8 +69,8 @@ const STEPS=[
 ['Cravatta','Accosta le due metà ai lati aperti dell’H, con le mensole verso l’interno.',{t:[0,0,4.1],d:2.9,a:-0.9,e:0.4}],
 ['Viti M8','Infila le quattro viti nelle alette, due per lato.',{t:[.25,0,4.06],d:.85,a:-0.72,e:0.32}],
 ['Bulloni M8','Avvita i quattro dadi dall’altra parte e stringi fino a bloccare la cravatta.',{t:[.25,0,4.06],d:.85,a:0.72,e:0.32}],
-['Americana 1','Calala nella prima gola dell’H fino ad appoggiarla sulla mensola.',{t:[0,-.3,4.2],d:4.4,a:-0.8,e:0.32}],
-['Americana 2','Ripeti dall’altro lato con la seconda americana.',{t:[0,.1,4.2],d:5,a:-0.75,e:0.35}],
+['Americana 1','Calala nella prima gola dell’H fino ad appoggiarla sulla mensola. Tienila sostenuta fino alla fine della fase 8: prima è solo appoggiata.',{t:[0,-.3,4.2],d:4.4,a:-0.8,e:0.32}],
+['Americana 2','Ripeti dall’altro lato con la seconda americana. Tieni sostenuta anche questa fino alla fine della fase 8.',{t:[0,.1,4.2],d:5,a:-0.75,e:0.35}],
 ['Fasce superiori','Infila una fascia dall’alto su ogni americana, con le alette sulla mensola.',{t:[0,0,4.3],d:3,a:-0.9,e:0.5}],
 ['Viti e bulloni M10','Infila le viti nelle alette delle fasce e stringi i dadi sotto la mensola.',{t:[.13,-.2,4.14],d:1.05,a:-1.15,e:0.62}]
 ];

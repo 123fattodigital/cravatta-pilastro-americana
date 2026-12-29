@@ -19,8 +19,8 @@ Le quote complete sono in [tavola-quotata.svg](tavola-quotata.svg).
 2. **Cravatta**: accosta le due metà ai lati aperti dell’H, mensole verso l’interno.
 3. **Viti M8**: infila le quattro viti nelle alette, due per lato.
 4. **Bulloni M8**: avvita i quattro dadi dall’altra parte e stringi fino a bloccare la cravatta.
-5. **Americana 1**: calala nella prima gola dell’H fino ad appoggiarla sulla mensola.
-6. **Americana 2**: ripeti dall’altro lato con la seconda americana.
+5. **Americana 1**: calala nella prima gola dell’H fino ad appoggiarla sulla mensola. Tienila sostenuta fino alla fine della fase 8: prima è solo appoggiata.
+6. **Americana 2**: ripeti dall’altro lato con la seconda americana. Tieni sostenuta anche questa fino alla fine della fase 8.
 7. **Fasce superiori**: infila una fascia dall’alto su ogni americana, alette sulla mensola.
 8. **Viti e bulloni M10**: infila le quattro viti nelle fasce e stringi i dadi sotto la mensola.
 
