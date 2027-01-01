@@ -36,28 +36,29 @@ button:focus-visible,input:focus-visible,canvas:focus-visible,a:focus-visible{ou
 <main>
 <section><h2>Ordine di montaggio</h2><p>In arancione i pezzi da montare in ogni fase.</p>
 <ol class="steps">
-<li><img src="montaggio/1.jpg" alt="Fase 1: Pilastro"><h3>1. Pilastro</h3><p>Metti in piedi il pilastro e fissalo prima di lavorare in quota.</p></li>
-<li><img src="montaggio/2.jpg" alt="Fase 2: Cravatta"><h3>2. Cravatta</h3><p>Accosta le due metà ai lati aperti dell’H, mensole verso l’interno.</p></li>
-<li><img src="montaggio/3.jpg" alt="Fase 3: Viti M8"><h3>3. Viti M8</h3><p>Infila le quattro viti nelle alette, due per lato.</p></li>
-<li><img src="montaggio/4.jpg" alt="Fase 4: Bulloni M8"><h3>4. Bulloni M8</h3><p>Avvita i quattro dadi dall’altra parte e stringi fino a bloccare la cravatta.</p></li>
-<li><img src="montaggio/5.jpg" alt="Fase 5: Americana 1"><h3>5. Americana 1</h3><p>Calala nella prima gola dell’H fino ad appoggiarla sulla mensola. <strong>Tienila sostenuta fino alla fine della fase 8: prima è solo appoggiata.</strong></p></li>
-<li><img src="montaggio/6.jpg" alt="Fase 6: Americana 2"><h3>6. Americana 2</h3><p>Ripeti dall’altro lato con la seconda americana. <strong>Tieni sostenuta anche questa fino alla fine della fase 8.</strong></p></li>
-<li><img src="montaggio/7.jpg" alt="Fase 7: Fasce superiori"><h3>7. Fasce superiori</h3><p>Infila una fascia dall’alto su ogni americana, alette sulla mensola.</p></li>
-<li><img src="montaggio/8.jpg" alt="Fase 8: Viti e bulloni M10"><h3>8. Viti e bulloni M10</h3><p>Infila le quattro viti nelle fasce e stringi i dadi sotto la mensola.</p></li>
+<li><img src="montaggio/1.jpg?v=2" alt="Fase 1: Pilastro"><h3>1. Pilastro</h3><p>Metti in piedi il pilastro e fissalo prima di lavorare in quota.</p></li>
+<li><img src="montaggio/2.jpg?v=2" alt="Fase 2: Cravatta"><h3>2. Cravatta</h3><p>Accosta le due metà ai lati aperti dell’H, mensole verso l’interno.</p></li>
+<li><img src="montaggio/3.jpg?v=2" alt="Fase 3: Viti M8"><h3>3. Viti M8</h3><p>Infila le quattro viti nelle alette, due per lato.</p></li>
+<li><img src="montaggio/4.jpg?v=2" alt="Fase 4: Bulloni M8"><h3>4. Bulloni M8</h3><p>Avvita i quattro dadi dall’altra parte e stringi fino a bloccare la cravatta.</p></li>
+<li><img src="montaggio/5.jpg?v=2" alt="Fase 5: Blocco sul pilastro"><h3>5. Blocco sul pilastro</h3><p>Infila quattro viti M10 nei fori di cravatta e pilastro, due per lato. Stringi i dadi all’interno dell’H.</p></li>
+<li><img src="montaggio/6.jpg?v=2" alt="Fase 6: Americana 1"><h3>6. Americana 1</h3><p>Infila la fascia di traverso sopra i due tubi inferiori, poi cala l’americana nella prima gola dell’H. <strong>Tienila sostenuta fino alla fine della fase 9: prima è solo appoggiata.</strong></p></li>
+<li><img src="montaggio/7.jpg?v=2" alt="Fase 7: Americana 2"><h3>7. Americana 2</h3><p>Ripeti dall’altro lato: fascia già infilata, poi cala la seconda americana. <strong>Tieni sostenuta anche questa fino alla fine della fase 9.</strong></p></li>
+<li><img src="montaggio/8.jpg?v=2" alt="Fase 8: Fasce interne"><h3>8. Fasce interne</h3><p>Porta ogni fascia in battuta sui due tubi inferiori, alette sulla mensola e fori allineati.</p></li>
+<li><img src="montaggio/9.jpg?v=2" alt="Fase 9: Viti e bulloni M10"><h3>9. Viti e bulloni M10</h3><p>Infila le quattro viti nelle fasce e stringi i dadi sotto la mensola.</p></li>
 </ol></section>
-<figure class="t"><img src="tavola-quotata.svg" alt="Prospetto del sistema e pianta del nodo con le quote in centimetri"></figure>
+<figure class="t"><img src="tavola-quotata.svg?v=2" alt="Prospetto del sistema e pianta del nodo con le quote in centimetri"></figure>
 <div class="r">
-<figure><img src="render/nodo.jpg" alt="Nodo montato"><figcaption>Nodo montato</figcaption></figure>
-<figure><img src="render/esploso.jpg" alt="Esploso dei componenti"><figcaption>Esploso</figcaption></figure>
-<figure><img src="render/cravatta.jpg" alt="Cravatta da sola"><figcaption>Cravatta</figcaption></figure>
-<figure><img src="render/insieme.jpg" alt="Sistema completo"><figcaption>Insieme</figcaption></figure>
+<figure><img src="render/nodo.jpg?v=2" alt="Nodo montato"><figcaption>Nodo montato</figcaption></figure>
+<figure><img src="render/esploso.jpg?v=2" alt="Esploso dei componenti"><figcaption>Esploso</figcaption></figure>
+<figure><img src="render/cravatta.jpg?v=2" alt="Cravatta da sola"><figcaption>Cravatta</figcaption></figure>
+<figure><img src="render/insieme.jpg?v=2" alt="Sistema completo"><figcaption>Insieme</figcaption></figure>
 </div>
 <p>Modelli 3D: <a href="sistema-pilastro-cravatta-americana.dae" download>DAE per SketchUp</a>, <a href="sistema-pilastro-cravatta-americana.glb" download>GLB</a>. Portata, bulloni e saldature non sono stati calcolati: vanno verificati da un tecnico.</p>
 </main>
 <script>
 class Base{constructor(){this.props={}}setState(s){Object.assign(this.state,s);if(window.ui)ui()}}
 
-const MODEL='modello.json';
+const MODEL='modello.json?v=2';
 const VIEWS={
  insieme:{label:'Insieme',t:[0,0,2.5],d:9.4,a:-0.85,e:0.12},
  nodo:{label:'Nodo',t:[0,0,4.18],d:2.7,a:-0.9,e:0.35},
@@ -69,16 +70,17 @@ const STEPS=[
 ['Cravatta','Accosta le due metà ai lati aperti dell’H, con le mensole verso l’interno.',{t:[0,0,4.1],d:2.9,a:-0.9,e:0.4}],
 ['Viti M8','Infila le quattro viti nelle alette, due per lato.',{t:[.25,0,4.06],d:.85,a:-0.72,e:0.32}],
 ['Bulloni M8','Avvita i quattro dadi dall’altra parte e stringi fino a bloccare la cravatta.',{t:[.25,0,4.06],d:.85,a:0.72,e:0.32}],
-['Americana 1','Calala nella prima gola dell’H fino ad appoggiarla sulla mensola. Tienila sostenuta fino alla fine della fase 8: prima è solo appoggiata.',{t:[0,-.3,4.2],d:4.4,a:-0.8,e:0.32}],
-['Americana 2','Ripeti dall’altro lato con la seconda americana. Tieni sostenuta anche questa fino alla fine della fase 8.',{t:[0,.1,4.2],d:5,a:-0.75,e:0.35}],
-['Fasce superiori','Infila una fascia dall’alto su ogni americana, con le alette sulla mensola.',{t:[0,0,4.3],d:3,a:-0.9,e:0.5}],
+['Blocco sul pilastro','Infila le quattro viti M10 nei fori di cravatta e pilastro, due per lato, e stringi i dadi all’interno dell’H. Così la cravatta non può scendere né salire.',{t:[.25,0,4.06],d:1.0,a:-0.42,e:0.3}],
+['Americana 1','Prima infila la fascia di traverso dentro l’americana, sopra i due tubi inferiori. Poi cala tutto nella prima gola dell’H fino alla mensola. Tienila sostenuta fino alla fine della fase 9: prima è solo appoggiata.',{t:[0,-.3,4.2],d:4.4,a:-0.8,e:0.32}],
+['Americana 2','Ripeti dall’altro lato: fascia già infilata, poi cala la seconda americana. Tieni sostenuta anche questa fino alla fine della fase 9.',{t:[0,.1,4.2],d:5,a:-0.75,e:0.35}],
+['Fasce interne','Porta ogni fascia in battuta sui due tubi inferiori, con le alette piatte sulla mensola e i fori allineati.',{t:[0,-.08,4.17],d:1.9,a:-0.95,e:0.6}],
 ['Viti e bulloni M10','Infila le viti nelle alette delle fasce e stringi i dadi sotto la mensola.',{t:[.13,-.2,4.14],d:1.05,a:-1.15,e:0.62}]
 ];
 const HOT=[.86,.33,.08,.1,.5];
 const phase=n=>{const s=/_A/.test(n)?-1:1,v=/vite$/.test(n);
 if(/^Pil/.test(n))return[1,[0,0,0]];if(/^(Cravatta|Mensola|Fazz)/.test(n))return[2,[0,s*.4,0]];
-if(/^Bullone_M8/.test(n))return v?[3,[0,-.2,0]]:[4,[0,.2,0]];if(/^Americana/.test(n))return[s<0?5:6,[0,s*.5,.45]];
-if(/^Fascia/.test(n))return[7,[0,0,.6]];return[8,[0,0,v?.35:-.25]]};
+if(/^Bullone_M8/.test(n))return v?[3,[0,-.2,0]]:[4,[0,.2,0]];if(/^Blocco/.test(n))return[5,[(/[AB][12]_/.test(n)?1:-1)*(v?.12:-.06),0,0]];if(/^Americana/.test(n))return[s<0?6:7,[0,s*.5,.45]];
+if(/^Fascia/.test(n))return[8,[0,0,.05],s<0?6:7,[0,s*.5,.45]];return[9,[0,0,v?.35:-.25]]};
 const FINAL={pilastro:[.62,.64,.66,.55,.45],cravatta:[.19,.2,.215,.7,.4],americana:[.78,.795,.81,.8,.25],bulloni:[.62,.62,.6,.9,.3],fascia:[.33,.34,.36,.8,.35]};
 const DRAW={pilastro:[.36,1,1,0,.6],cravatta:[.13,.13,1,0,.6],americana:[1,1,.04,0,.6],bulloni:[.6,0,.05,0,.6],fascia:[.27,.27,.27,0,.6]};
 const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -155,11 +157,11 @@ if(this.goal){const g=this.goal,k=.16;let m=0;for(const q of['a','e','d']){const
 const s=Math.min(2,window.devicePixelRatio||1),W=Math.round(cv.clientWidth*s),H=Math.round(cv.clientHeight*s);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
 const only=VIEWS[this.viewId].only,pal=this.pal==='draw'?DRAW:FINAL;
 const st=this.step;let q=1;if(st&&!matchMedia('(prefers-reduced-motion: reduce)').matches){q=Math.max(0,Math.min(1,(performance.now()-this.t0-500)/1300));q=q*q*(3-2*q);if(q<1)this.ask()}
-const vis=this.parts.filter(p=>st?p.s[0]<=st:!only||/^(Cravatta|Mensola|Fazz|Bullone_M8)/.test(p.n));
+const vis=this.parts.filter(p=>st?(p.s[2]||p.s[0])<=st:!only||/^(Cravatta|Mensola|Fazz|Bullone_M8)/.test(p.n));
 const asp=W/H,d=c.d*Math.max(1,1.35/asp)*(1+.45*this.x),ce=Math.cos(c.e),eye=[c.t[0]+d*ce*Math.cos(c.a),c.t[1]+d*ce*Math.sin(c.a),c.t[2]+d*Math.sin(c.e)];
 const vp=mul(persp(.6,asp,.05,80),look(eye,c.t,[0,0,1])),sun=norm([.5,-.55,.8]),R=Math.min(4.4,Math.max(.8,d*.45)),C=c.t;
 const lp=mul(ortho(R,.1,16),look([C[0]+sun[0]*8,C[1]+sun[1]*8,C[2]+sun[2]*8],C,[0,0,1]));
-const off=p=>st?p.s[1].map(v=>p.s[0]===st?v*(1-q):0):p.e.map(v=>v*this.x*(only?.5:1));
+const off=p=>st?p.s[1].map((v,i)=>p.s[0]===st?v*(1-q):p.s[2]===st?p.s[3][i]*(1-q):0):p.e.map(v=>v*this.x*(only?.5:1));
 gl.enable(gl.DEPTH_TEST);gl.bindFramebuffer(gl.FRAMEBUFFER,this.fb);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(this.dp);gl.uniformMatrix4fv(this.du.vp,false,lp);gl.uniformMatrix4fv(this.du.lp,false,lp);
 for(const p of vis){gl.uniform3fv(this.du.off,off(p));gl.bindVertexArray(p.a);gl.drawElements(gl.TRIANGLES,p.c,gl.UNSIGNED_INT,0)}
 gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,W,H);gl.clearColor(.859,.876,.889,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -170,9 +172,9 @@ if(!only&&eye[2]>0&&d>5){gl.uniform1f(u.fl,1);gl.uniform3f(u.off,0,0,0);gl.bindV
 renderVals(){
 const S=this.state,b=(on)=>({on,bg:on?'#2f3a42':'#ffffff',fg:on?'#ffffff':'#1b2024'});
 return{canvasRef:this.canvasRef,onDown:this.onDown,onMove:this.onMove,onUp:this.onUp,onKey:this.onKey,onExplode:this.onExplode,explode:S.explode,failed:S.failed,idle:!S.step,building:!!S.step,
-stepTitle:S.step?S.step+' di 8: '+STEPS[S.step-1][0]:'',stepText:S.step?STEPS[S.step-1][1]:'',
-buildButtons:(S.step?[['Indietro',()=>this.build(S.step-1),S.step<2],['Avanti',()=>this.build(S.step+1),S.step>7],
-S.playing?['Pausa',()=>{clearTimeout(this.timer);this.setState({playing:false})}]:['Riproduci',()=>this.play(S.step>7?1:S.step+1)],['Chiudi',()=>this.go('nodo')]]:[['Passo per passo',()=>this.build(1)]]).map(([label,pick,off])=>({label,pick,off:!!off,fg:off?'#767f86':'#1b2024'})),
+stepTitle:S.step?S.step+' di 9: '+STEPS[S.step-1][0]:'',stepText:S.step?STEPS[S.step-1][1]:'',
+buildButtons:(S.step?[['Indietro',()=>this.build(S.step-1),S.step<2],['Avanti',()=>this.build(S.step+1),S.step>8],
+S.playing?['Pausa',()=>{clearTimeout(this.timer);this.setState({playing:false})}]:['Riproduci',()=>this.play(S.step>8?1:S.step+1)],['Chiudi',()=>this.go('nodo')]]:[['Passo per passo',()=>this.build(1)]]).map(([label,pick,off])=>({label,pick,off:!!off,fg:off?'#767f86':'#1b2024'})),
 views:Object.entries(VIEWS).map(([id,v])=>({label:v.label,pick:()=>this.go(id),...b(S.view===id)})),
 palettes:[['final','Finali'],['draw','Come nel disegno']].map(([id,label])=>({label,pick:()=>{this.pal=id;this.setState({pal:id});this.ask()},...b(S.pal===id)}))};
 }
